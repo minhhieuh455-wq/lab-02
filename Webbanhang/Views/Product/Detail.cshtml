@@ -1,0 +1,172 @@
+﻿@model Webbanhang.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Lấy danh sách sản phẩm liên quan từ ViewBag
+    var relatedProducts = ViewBag.RelatedProducts as List<Webbanhang.Models.Product>;
+}
+
+<style>
+    /* Thẻ bọc chi tiết sản phẩm chính */
+    .product-details-container {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(123, 44, 191, 0.05);
+        padding: 30px;
+        margin-top: 20px;
+    }
+
+    .product-title {
+        color: #3c1642;
+        font-weight: 700;
+        font-size: 2rem;
+    }
+
+    .product-price {
+        color: #d90429;
+        font-weight: 700;
+        font-size: 1.6rem;
+    }
+
+    .description-heading {
+        color: #7b2cbf;
+        font-weight: 600;
+        border-bottom: 2px solid #f3e5f5;
+        padding-bottom: 8px;
+    }
+
+    /* Style cho các thẻ sản phẩm liên quan ở dưới */
+    .related-section-title {
+        color: #3c1642;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+
+        .related-section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #7b2cbf, #ffafcc);
+            border-radius: 2px;
+        }
+
+    .related-card {
+        border: none;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        transition: all 0.3s ease;
+    }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(123, 44, 191, 0.1);
+        }
+
+    .related-img {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        object-fit: cover;
+        height: 200px;
+        width: 100%;
+    }
+
+    .btn-view-detail {
+        border: 1px solid #e1bee7;
+        color: #7b2cbf;
+        background: transparent;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-view-detail:hover {
+            background: #f3e5f5;
+            color: #7b2cbf;
+        }
+</style>
+
+<div class="container pb-5">
+    <div class="product-details-container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center mb-4 mb-md-0">
+                @* Đã cập nhật từ Model.Image sang Model.ImageUrl theo lỗi CS1061 *@
+                <img src="~/images/@Model.ImageUrl" class="img-fluid rounded-3 shadow-sm" alt="@Model.Name" style="max-height: 400px; object-fit: contain;" />
+            </div>
+
+            <div class="col-md-6">
+                <h1 class="product-title mb-3">@Model.Name</h1>
+                <div class="product-price mb-4">@Model.Price.ToString("#,##0") VNĐ</div>
+
+                <h5 class="description-heading mb-3">Mô tả sản phẩm:</h5>
+                <p class="text-secondary mb-4" style="line-height: 1.7; text-align: justify;">
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        @Model.Description
+                    }
+                    else
+                    {
+                        <span>Sản phẩm trang sức chế tác cao cấp từ Piggy Jewelry. Từng đường nét được mài giũa tỉ mỉ bởi những nghệ nhân lành nghề, mang lại vẻ đẹp quý phái, thanh lịch tuyệt đối cho người sở hữu.</span>
+                    }
+                </p>
+
+                <div class="d-grid gap-2 d-sm-flex">
+                    <form asp-controller="Cart" asp-action="AddToCart" method="post" class="w-100 w-sm-auto">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="btn btn-piggy px-4 py-2 w-100 rounded-pill">
+                            <i class="fa-solid fa-cart-plus me-2"></i>Thêm Vào Giỏ Hàng
+                        </button>
+                    </form>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-light border px-4 py-2 rounded-pill text-secondary w-100 w-sm-auto">
+                        Quay Lại Danh Sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 pt-4">
+        <h3 class="related-section-title mb-4">Sản Phẩm Liên Quan</h3>
+
+        <div class="row mt-3">
+            @if (relatedProducts != null && relatedProducts.Count > 0)
+            {
+                foreach (var item in relatedProducts)
+                {
+                    <div class="col-6 col-md-4 col-lg-3 mb-4">
+                        <div class="card h-100 related-card">
+                            @* Điều hướng chính xác tới Action Detail *@
+                            <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
+                                @* Đã cập nhật sang item.ImageUrl *@
+                                <img src="~/images/@item.ImageUrl" class="card-img-top related-img" alt="@item.Name" />
+                            </a>
+                            <div class="card-body d-flex flex-column text-center">
+                                <h6 class="card-title fw-bold text-dark text-truncate mb-2">@item.Name</h6>
+                                <p class="card-text text-danger fw-bold small mb-3">@item.Price.ToString("#,##0") VNĐ</p>
+
+                                <div class="mt-auto d-grid gap-2">
+                                    <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id" class="btn btn-sm btn-view-detail rounded-pill">
+                                        Xem Chi Tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="alert alert-light text-center text-muted border-0 shadow-sm rounded-3">
+                        <i class="fa-solid fa-gem me-2"></i> Hiện chưa có sản phẩm liên quan nào cùng danh mục này.
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

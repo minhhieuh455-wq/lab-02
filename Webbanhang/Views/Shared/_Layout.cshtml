@@ -1,0 +1,144 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Piggy Jewelry</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #f0f7fa 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1 0 auto;
+        }
+
+        .footer-piggy {
+            flex-shrink: 0;
+            background-color: #3c1642;
+            color: #f7edf0;
+            padding: 30px 0;
+        }
+
+        .navbar-piggy {
+            background-color: #f3e5f5;
+            border-bottom: 2px solid #e1bee7;
+        }
+
+        .navbar-brand-piggy {
+            font-weight: bold;
+            color: #7b2cbf !important;
+            font-size: 1.6rem;
+        }
+
+        .btn-piggy {
+            background-color: #a2d2ff;
+            color: #3d0066;
+            font-weight: bold;
+            border: 1px solid #bde0fe;
+            transition: all 0.3s ease;
+        }
+
+            .btn-piggy:hover {
+                background-color: #ffafcc;
+                color: #3d0066;
+                box-shadow: 0 4px 10px rgba(255, 175, 204, 0.4);
+            }
+
+        .badge-cart {
+            background-color: #7b2cbf;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-light navbar-piggy box-shadow mb-3">
+                <div class="container">
+                    <a class="navbar-brand navbar-brand-piggy" asp-controller="Home" asp-action="Index">
+                        <i class="fa-solid fa-gem me-2"></i>Piggy Jewelry
+                    </a>
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item"><a class="nav-link text-dark fw-bold" asp-controller="Home" asp-action="Index">Trang Chủ</a></li>
+                            <li class="nav-item"><a class="nav-link text-dark fw-bold" asp-controller="Product" asp-action="Index">Sản Phẩm</a></li>
+                        </ul>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <a asp-controller="Cart" asp-action="Index" class="btn position-relative me-2 text-decoration-none">
+                                <i class="fa-solid fa-bag-shopping fs-4" style="color: #7b2cbf;"></i>
+                            </a>
+
+                            @{
+                                var username = HttpContextAccessor.HttpContext?.Session?.GetString("Username");
+                            }
+
+                            @if (!string.IsNullOrEmpty(username))
+                            {
+                                <div class="dropdown">
+                                    <button class="btn btn-sm px-3 py-2 rounded-pill fw-bold dropdown-toggle" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #fce1e4; color: #a24857; border: none; font-size: 0.9rem;">
+                                        <i class="fa-solid fa-user-shield me-1"></i> Xin chào, @username
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow mt-2" style="border-radius: 12px;">
+                                        <li><a class="dropdown-item py-2 fw-bold text-danger small" asp-controller="Account" asp-action="Logout"><i class="fa-solid fa-right-from-bracket me-2"></i> Đăng Xuất</a></li>
+                                    </ul>
+                                </div>
+                            }
+                            else
+                            {
+                                <a asp-controller="Account" asp-action="Login" class="btn btn-sm px-3 rounded-pill text-decoration-none" style="color: #7b2cbf; border: 1px solid #e1bee7; font-weight: bold;">Đăng Nhập</a>
+                                <a asp-controller="Account" asp-action="Register" class="btn btn-piggy btn-sm px-3 rounded-pill text-decoration-none">Đăng Ký</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer-piggy text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mt-3">
+                    <h5 class="fw-bold mb-4" style="color: #ffafcc;">Piggy Jewelry</h5>
+                    <p style="font-size: 0.9rem;">Thương hiệu trang sức chế tác thủ công cao cấp, mang lại vẻ đẹp quý phái và sự may mắn.</p>
+                </div>
+                <div class="col-md-3 mt-3">
+                    <h5 class="fw-bold mb-4" style="color: #ffafcc;">Giờ Mở Cửa</h5>
+                    <p style="font-size: 0.9rem;"><i class="fa-regular fa-clock me-2"></i> 8:00 AM - 21:30 PM</p>
+                </div>
+                <div class="col-md-5 mt-3">
+                    <h5 class="fw-bold mb-4" style="color: #ffafcc;">Liên Hệ</h5>
+                    <p style="font-size: 0.9rem;"><i class="fa-solid fa-location-dot me-2"></i> Phước Long B, Quận 9, TP.HCM</p>
+                    <p style="font-size: 0.9rem;"><i class="fa-solid fa-envelope me-2"></i> contact@piggyjewelry.vn</p>
+                </div>
+            </div>
+            <hr style="border-top: 1px solid #e1bee7;">
+            <div class="text-center"><p>&copy; 2026 - Piggy Jewelry Boutique.</p></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

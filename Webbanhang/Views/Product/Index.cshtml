@@ -1,0 +1,27 @@
+﻿<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0" style="color: #590d22;">Sản Phẩm Của Chúng Tôi</h3>
+    <a asp-action="Create" class="btn btn-success btn-sm rounded-pill px-3"><i class="fa-solid fa-plus me-1"></i> Thêm Sản Phẩm Mới</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
+                <img src="~/images/@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h6 class="card-title fw-bold text-dark">@item.Name</h6>
+                    <p class="text-danger fw-bold small mb-0">@item.Price.ToString("N0") VNĐ</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 d-grid gap-2 pb-3">
+                    <div class="d-flex gap-1">
+                        <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm flex-grow-1">Xem</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm text-white"><i class="fa-solid fa-pen-to-square"></i></a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?')"><i class="fa-solid fa-trash"></i></a>
+                    </div>
+                    <a href="@Url.Action("AddToCart", "Cart", new { id = item.Id, name = item.Name, price = item.Price, imageUrl = item.ImageUrl })" class="btn btn-piggy btn-sm">Thêm Vào Giỏ</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

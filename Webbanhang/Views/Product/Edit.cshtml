@@ -1,0 +1,68 @@
+﻿@model Webbanhang.Models.Product
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Sản Phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4" style="border-radius: 15px;">
+            <h3 class="fw-bold mb-4 text-center" style="color: #7b2cbf;">
+                <i class="fa-solid fa-pen-to-square me-2"></i>SỬA THÔNG TIN TRANG SỨC
+            </h3>
+
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+
+                <input type="hidden" asp-for="ImageUrl" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Tên Sản Phẩm</label>
+                    <input asp-for="Name" class="form-control rounded-pill" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Giá Bán (VNĐ)</label>
+                    <input asp-for="Price" type="number" class="form-control rounded-pill" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Hình ảnh hiện tại</label>
+                    <div class="mb-2">
+                        <img src="~/images/@Model.ImageUrl" alt="Product Image" class="img-thumbnail" style="max-width: 150px;" />
+                    </div>
+                    <label class="form-label fw-bold text-secondary">Chọn ảnh mới (nếu muốn thay đổi)</label>
+                    <input type="file" name="ImageUpload" class="form-control rounded-pill" accept="image/*" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Danh Mục</label>
+                    <select asp-for="CategoryId" class="form-select rounded-pill">
+                        <option value="1">Nhẫn Vàng</option>
+                        <option value="2">Dây Chuyền & Bông Tai</option>
+                        <option value="3">Vòng Tay Phong Thủy</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Mô Tả Sản Phẩm</label>
+                    <textarea asp-for="Description" class="form-control rounded-3" rows="3"></textarea>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn text-white flex-grow-1 py-2 fw-bold rounded-pill" style="background-color: #7b2cbf;">
+                        CẬP NHẬT THAY ĐỔI
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary py-2 rounded-pill px-4">HỦY BỎ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

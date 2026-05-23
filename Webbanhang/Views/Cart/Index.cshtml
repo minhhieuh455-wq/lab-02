@@ -1,0 +1,108 @@
+﻿@model List<Webbanhang.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+}
+
+<h2 class="fw-bold my-4" style="color: #590d22;"><i class="fa-solid fa-basket-shopping me-2"></i>Giỏ Hàng Của Bạn</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning text-center p-5 rounded-3 shadow-sm">
+        <h4>Giỏ hàng đang trống!</h4>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary mt-3">Tiếp Tục Mua Sắm</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-8">
+            <div class="table-responsive bg-white rounded-3 shadow-sm p-3">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Tổng</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="~/images/@item.ImageUrl" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;"
+                                             onerror="this.src='https://placehold.co/50x50';">
+                                        <span class="fw-bold">@item.ProductName</span>
+                                    </div>
+                                </td>
+                                <td>@item.Price.ToString("N0") đ</td>
+                                <td>
+                                    <form asp-action="UpdateQuantity" method="post" class="d-flex align-items-center">
+                                        <input type="hidden" name="id" value="@item.ProductId" />
+                                        <input type="number" name="quantity" value="@item.Quantity" class="form-control form-control-sm text-center" style="width: 60px;" min="1" onchange="this.form.submit()" />
+                                    </form>
+                                </td>
+                                <td class="text-danger fw-bold">@item.TotalPrice.ToString("N0") đ</td>
+                                <td>
+                                    <a asp-action="RemoveFromCart" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-danger">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #fff0f3;">
+                <h5 class="fw-bold mb-3">Tóm tắt đơn hàng</h5>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Tổng cộng:</span>
+                    <span class="fw-bold text-danger fs-4">@Model.Sum(x => x.TotalPrice).ToString("N0") VNĐ</span>
+                </div>
+                <button type="button" class="btn btn-success w-100 py-2 fw-bold" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+                    THANH TOÁN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Thông tin thanh toán</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form asp-controller="Order" asp-action="ProcessCheckout" method="post">
+                    <div class="modal-body">
+                        <input type="text" name="FullName" class="form-control mb-2" placeholder="Họ tên người nhận" required />
+                        <input type="text" name="Address" class="form-control mb-2" placeholder="Địa chỉ giao hàng" required />
+                        <select name="PaymentMethod" id="payMethod" class="form-select mb-2" onchange="showQR()">
+                            <option value="Cash">Tiền mặt (COD)</option>
+                            <option value="QR">Chuyển khoản QR (VietQR)</option>
+                        </select>
+                        <div id="qrArea" class="text-center" style="display:none;">
+                            <img src="https://img.vietqr.io/image/VCB-0123456789-compact.png" class="img-fluid" style="max-width:200px" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary w-100">XÁC NHẬN ĐẶT HÀNG</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showQR() {
+            var method = document.getElementById("payMethod").value;
+            document.getElementById("qrArea").style.display = (method === "QR") ? "block" : "none";
+        }
+    </script>
+
+}

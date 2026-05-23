@@ -1,0 +1,96 @@
+﻿@model List<Webbanhang.Models.Product>
+@{
+    ViewData["Title"] = "Trang Chủ - Piggy Jewelry";
+}
+
+<div class="position-relative overflow-hidden text-center mb-5"
+     style="background: url('@Url.Content("~/images/banner-jewelry.jpg")') no-repeat center center;
+            background-size: cover;
+            height: 480px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+
+    <div class="position-absolute top-0 start-0 w-100 h-100"
+         style="background: linear-gradient(to bottom, rgba(255,255,255,0) 60%, #f3e5f5 100%); z-index: 1;"></div>
+
+    <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4" style="z-index: 2;">
+        <a class="btn btn-lg px-5 py-3 fw-bold rounded-pill shadow-sm"
+           href="@Url.Action("Index", "Product")"
+           style="background-color: #a2d2ff; color: #3d0066; border: none; transition: all 0.3s ease; font-size: 1.1rem;">
+            Mua Sắm Ngay <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <h2 class="text-center fw-bold mb-4" style="color: #7b2cbf; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        Bộ Sưu Tập Nổi Bật
+    </h2>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(5px);">
+                        <img src="~/images/@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height: 250px; object-fit: cover;">
+
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold" style="color: #3c1642;">@item.Name</h5>
+                            <p class="fw-bold mb-0" style="color: #7b2cbf;">@item.Price.ToString("N0") VNĐ</p>
+                            <p class="text-muted small mt-2">@item.Description</p>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 pb-4 px-3">
+                            <div class="d-grid mb-2">
+                                <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id"
+                                   class="btn btn-outline-sm py-2 rounded-pill text-decoration-none transition-all"
+                                   style="border: 1px solid #7b2cbf; color: #7b2cbf; font-size: 0.85rem; font-weight: 600;">
+                                    <i class="fa-solid fa-eye me-1"></i> Xem Chi Tiết
+                                </a>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <a asp-controller="Product" asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-sm w-100 py-2 rounded-pill text-decoration-none transition-all"
+                                       style="background-color: #fce1e4; color: #a24857; font-weight: 600; border: none; font-size: 0.85rem;">
+                                        <i class="fa-solid fa-pen-to-square me-1"></i> Sửa
+                                    </a>
+                                </div>
+                                <div class="col-6">
+                                    <a asp-controller="Product" asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-sm w-100 py-2 rounded-pill text-decoration-none transition-all"
+                                       style="background-color: #e2ece9; color: #4a7c59; font-weight: 600; border: none; font-size: 0.85rem;"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?');">
+                                        <i class="fa-solid fa-trash me-1"></i> Xóa
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <p class="text-muted">Hiện tại chưa có sản phẩm nào nổi bật.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Hiệu ứng rê chuột nhẹ nhàng, không gây chói */
+    .transition-all {
+        transition: all 0.2s ease-in-out;
+    }
+
+        .transition-all:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+</style>

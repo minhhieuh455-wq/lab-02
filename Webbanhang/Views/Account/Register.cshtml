@@ -1,0 +1,60 @@
+﻿@model Webbanhang.Models.User
+@{
+    ViewData["Title"] = "Đăng Ký Thành Viên";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px; background: rgba(255, 255, 255, 0.9);">
+            <div class="card-header border-0 text-center pt-4 bg-transparent">
+                <h2 class="fw-bold" style="color: #7b2cbf;">Tạo Tài Khoản Mới</h2>
+                <p class="text-muted">Gia nhập cộng đồng Piggy Jewelry ngay hôm nay</p>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Register" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"><i class="fa-solid fa-user me-2 text-info"></i>Họ và Tên</label>
+                        <input asp-for="FullName" class="form-control rounded-pill" placeholder="Hồ Minh Hiếu" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"><i class="fa-solid fa-envelope me-2 text-info"></i>Email</label>
+                        <input asp-for="Email" type="email" class="form-control rounded-pill" placeholder="vidu@email.com" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"><i class="fa-solid fa-at me-2 text-info"></i>Tên đăng nhập</label>
+                        <input asp-for="Username" class="form-control rounded-pill" placeholder="piggy_jewelry" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"><i class="fa-solid fa-lock me-2 text-info"></i>Mật khẩu</label>
+                        <input asp-for="Password" type="password" class="form-control rounded-pill" placeholder="********" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold"><i class="fa-solid fa-phone me-2 text-info"></i>Số điện thoại</label>
+                        <input asp-for="PhoneNumber" class="form-control rounded-pill" placeholder="090xxxxxxx" />
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-lg fw-bold text-white rounded-pill"
+                                style="background: linear-gradient(to right, #a2d2ff, #ffafcc); border: none;">
+                            ĐĂNG KÝ NGAY
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer border-0 bg-transparent text-center pb-4">
+                <p class="mb-0">Bạn đã có tài khoản? <a asp-action="Login" style="color: #7b2cbf; font-weight: bold; text-decoration: none;">Đăng nhập tại đây</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #ffafcc;
+        box-shadow: 0 0 10px rgba(255, 175, 204, 0.3);
+    }
+</style>

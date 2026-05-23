@@ -1,0 +1,62 @@
+﻿@model Webbanhang.Models.Product
+
+@{
+    ViewData["Title"] = "Thêm Sản Phẩm Mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4 mb-5" style="max-width: 700px;">
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-header text-white py-3" style="background-color: #7b2cbf;">
+            <h5 class="card-title mb-0 fw-bold"><i class="fa-solid fa-plus me-2"></i>Thêm Sản Phẩm Mới</h5>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold text-dark">Tên sản phẩm</label>
+                    <input asp-for="Name" class="form-control rounded-pill" placeholder="Ví dụ: Nhẫn Vàng Cưới Piggy" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label fw-semibold text-dark">Giá bán (VNĐ)</label>
+                    <input asp-for="Price" type="number" class="form-control rounded-pill" placeholder="Ví dụ: 5500000" />
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label fw-semibold text-dark">Danh mục</label>
+                    <input asp-for="CategoryId" type="number" class="form-control rounded-pill" placeholder="Nhập ID danh mục (Ví dụ: 1, 2...)" />
+                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Chọn file ảnh sản phẩm từ máy tính</label>
+                    <input type="file" name="ImageUpload" class="form-control rounded-3" accept="image/*" />
+                    <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label fw-semibold text-dark">Mô tả sản phẩm</label>
+                    <textarea asp-for="Description" class="form-control rounded-3" rows="4" placeholder="Nhập đặc điểm sản phẩm..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end">
+                    <a asp-action="Index" class="btn btn-light border px-4 rounded-pill text-secondary">Hủy bỏ</a>
+                    <button type="submit" class="btn text-white px-4 rounded-pill" style="background-color: #7b2cbf;">
+                        <i class="fa-solid fa-cloud-arrow-up me-2"></i>Tải Lên & Lưu Hệ Thống
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
